@@ -11,9 +11,9 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # nixpkgs-patched = {
-    #   url = "github:baracoder/nixpkgs/rider-fix-jcef";
-    # };
+    fix-discord = {
+      url = "github:AnnoyingRain5/nixpkgs/fix-discord";
+    };
   };
 
   outputs = { nixpkgs, nur, home-manager, ... }@inputs: {

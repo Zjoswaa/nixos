@@ -142,6 +142,11 @@
     pkgs.noto-fonts
   ];
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "rider-2026.2.4"
+    "clion-2026.2.4.1"
+  ];
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

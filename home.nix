@@ -1,11 +1,11 @@
 { config, pkgs, inputs, ... }:
 
-# let
-#   patchedPkgs = import inputs.nixpkgs-patched {
-#     system = pkgs.stdenv.hostPlatform.system;
-#     config.allowUnfree = true;
-#   };
-# in
+let
+  fixDiscordPkgs = import inputs.fix-discord {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+in
 {
   imports = [
     ./modules/browser
@@ -73,13 +73,15 @@
     pkgs.tree
     pkgs.direnv
     pkgs.openvpn
+    pkgs.openssl
 
     # Applications
     pkgs.nautilus
     pkgs.file-roller
     pkgs.eog
     pkgs.vlc
-    pkgs.discord
+    # pkgs.discord
+    fixDiscordPkgs.discord
     pkgs.spotify
     pkgs.keepassxc
     pkgs.postman
@@ -124,6 +126,25 @@
     pkgs.maven
     pkgs.gradle_9
   ];
+
+  programs.obs-studio = {
+    enable = true;
+
+    package = (
+      pkgs.obs-studio.override {
+        cudaSupport = true;
+      }
+    );
+
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-backgroundremoval
+      obs-pipewire-audio-capture
+      obs-vaapi
+      obs-gstreamer
+      obs-vkcapture
+    ];
+  };
 
   home.pointerCursor = {
     enable = true;
